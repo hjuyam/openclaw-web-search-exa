@@ -1,86 +1,49 @@
-# openclaw-web-search-exa
+# openclaw-web-search-exa（Exa 免费联网搜索 Skill）
 
-A shareable OpenClaw skill bundle for **free web / code / company research** powered by **Exa** (via the Exa MCP server) and invoked through **mcporter**.
+这是一个可以直接分享/复用的 **OpenClaw Skill 仓库**：让你的 OpenClaw 具备 **免费联网搜索** 能力（基于 Exa 的 MCP 服务 + mcporter 调用）。
 
-This repo contains:
+适合小白：不需要你理解 MCP / mcporter 的细节，也不需要你手动装一堆东西。
 
-- `exa-web-search-free/` — the skill folder
-- `dist/exa-web-search-free.skill` — a packaged `.skill` file you can import/install
+---
 
-## What you get
+## 你能得到什么
 
-Once installed, your OpenClaw agent can use Exa to:
+安装后，你可以直接对 OpenClaw 说：
 
-- **Web search** (news, facts, current info)
-- **Code search / context** (GitHub, StackOverflow-style queries)
-- **Company research** (basic business intel)
+- “帮我联网查一下 XXX，给出来源链接”
+- “帮我找一下某个库/接口的代码示例”
+- “简单调研一下某家公司/产品”
 
-No Exa API key is required for the default MCP endpoint.
+OpenClaw 会在合适的时候自动使用 Exa 来完成检索。
 
-## Prerequisites
+---
 
-- OpenClaw installed and running
-- `mcporter` available on the machine running OpenClaw
-- Outbound network access to `https://mcp.exa.ai/mcp`
+## 安装（一句话）
 
-## Install
+**把本仓库地址发给你的 OpenClaw，让你的龙虾执行安装。**
 
-Choose one of these options:
+（就是把 GitHub 链接丢给它，然后说“安装这个 skill”。）
 
-### Option A: Install from the packaged `.skill`
+---
 
-1. Download `dist/exa-web-search-free.skill`
-2. Install/import it into OpenClaw (UI import if you have it), or use your usual OpenClaw skill installation flow.
+## 仓库里有什么
 
-> Note: OpenClaw installation commands can vary by deployment. If you’re unsure, follow your existing “install skill from file” method.
+- `exa-web-search-free/`：skill 源目录
+- `dist/exa-web-search-free.skill`：已打包好的 `.skill` 文件（可用于导入/分发）
 
-### Option B: Install from the folder
+---
 
-Clone this repo and install the skill directory `exa-web-search-free/` using your normal OpenClaw “install from folder” workflow.
+## 常见问题（可选看）
 
-## Quick start (mcporter)
+### 1) 需要 Exa API Key 吗？
+默认不需要。
 
-Verify Exa is configured:
+### 2) 如果安装后还是“搜不到/连不上”？
+通常是网络访问不到：`https://mcp.exa.ai/mcp`，或者运行环境缺少 `mcporter`。把报错信息贴给 OpenClaw 让它排查即可。
 
-```bash
-mcporter list exa
-```
+---
 
-If it’s not listed, add it:
+## 致谢
 
-```bash
-mcporter config add exa https://mcp.exa.ai/mcp
-```
-
-Then call tools directly:
-
-```bash
-mcporter call 'exa.web_search_exa(query: "latest AI news 2026", numResults: 5)'
-mcporter call 'exa.get_code_context_exa(query: "React hooks examples", tokensNum: 3000)'
-mcporter call 'exa.company_research_exa(companyName: "Anthropic", numResults: 3)'
-```
-
-## Using it inside OpenClaw
-
-After installing the skill, just ask your agent things like:
-
-- “Search the web for … and cite sources.”
-- “Find code examples for …”
-- “Do quick company research on …”
-
-If your OpenClaw setup supports skill auto-selection, the agent should pick this skill when web/code/company research is needed.
-
-## (Optional) Enable advanced Exa tools
-
-Exa also exposes additional tools (domain/date filters, crawling, deep research). You can enable them by creating a separate mcporter config entry:
-
-```bash
-mcporter config add exa-full "https://mcp.exa.ai/mcp?tools=web_search_exa,web_search_advanced_exa,get_code_context_exa,deep_search_exa,crawling_exa,company_research_exa,people_search_exa,deep_researcher_start,deep_researcher_check"
-
-mcporter call 'exa-full.deep_search_exa(query: "AI safety research")'
-```
-
-## Credits
-
-- Exa MCP server: https://github.com/exa-labs/exa-mcp-server
-- Exa docs: https://exa.ai/docs
+- Exa MCP server： https://github.com/exa-labs/exa-mcp-server
+- Exa Docs： https://exa.ai/docs
