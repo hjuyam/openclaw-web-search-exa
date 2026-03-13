@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+
+# Local env
+.env
+
+# Node/Python
+node_modules/
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+
+# Build artifacts
+*.log
